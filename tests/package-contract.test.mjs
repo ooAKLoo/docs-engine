@@ -159,7 +159,7 @@ test('reaches prose content without requiring de-root on the same element', () =
 test('styles semantic blockquotes so hosts need no quote treatment of their own', () => {
   assert.match(
     styles,
-    /\.de-prose\.de-prose blockquote\s*\{[^}]*color:\s*var\(--de-ink-soft\)/s,
+    /\.de-prose\.de-prose blockquote\s*\{[^}]*color:\s*var\(--de-quote-ink\)/s,
   );
   assert.match(styles, /\.de-prose\.de-prose blockquote::before/);
   // The showcase must not restate the quote treatment, or a host-only regression
@@ -214,6 +214,15 @@ test('keeps table identifiers intact and lets dense tables scroll', () => {
   assert.match(showcase, /密集契约表格/);
   assert.match(showcase, /<code>idiom_chain<\/code>/);
   assert.match(showcase, /<code>change_language<\/code>/);
+});
+
+test('sets quotes apart with a rule and lighter ink, not a host card', () => {
+  const quote = /\.de-prose\.de-prose blockquote\s*\{([^}]*)\}/s.exec(styles)?.[1] ?? '';
+  assert.match(quote, /background:\s*none;/);
+  assert.match(quote, /border-radius:\s*0;/);
+  assert.match(quote, /box-shadow:\s*none;/);
+  assert.match(quote, /color:\s*var\(--de-quote-ink\);/);
+  assert.match(tokens, /--de-quote-ink:\s*#646a73;/);
 });
 
 test('styles callouts as Feishu highlight blocks and keeps status colours separate', () => {

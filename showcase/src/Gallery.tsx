@@ -334,11 +334,15 @@ export function Gallery() {
           <Annotation label="用户购买原因">我获得一种新的能力。</Annotation>
           <p>
             Markdown 引用块由引擎直接接管语义化的 <code>blockquote</code>{' '}
-            元素，宿主不需要自己写引用样式：竖线与 Annotation 一致，但字重更轻，用于原文引述而不是本方判断。
+            元素，宿主不需要自己写引用样式：竖线与 Annotation 一致，正文改用更浅的墨色、不加底色，和正文、Annotation 都拉开区分，用于原文引述而不是本方判断。
           </p>
           <blockquote>
             <p>某些参与者拥有某种需求，有人组织资源创造价值，通过某种方式交付价值，获得某种权利交换。</p>
             <p>多段引用用于验证段间距与竖线高度，首末段不额外增加外边距。</p>
+            <ol>
+              <li><strong>省事。</strong>引用里的粗体比引用正文深一档，列表序号跟随引用墨色。</li>
+              <li><strong>审美。</strong>第二项验证列表间距。</li>
+            </ol>
           </blockquote>
         </section>
 

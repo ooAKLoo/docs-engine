@@ -139,11 +139,27 @@
   max-width: 92%;
   margin: 0.8rem 0 1rem;
   padding: 0.12rem 0 0.12rem 1.125rem;
+  /* Reset host and Infima quote surfaces: a quote is set apart by the rule and a
+   * lighter ink, as in Feishu, not by a card. */
   border: 0;
-  color: var(--de-ink-soft);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--de-quote-ink);
   font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.78;
+}
+
+/* Bold lead-ins inside a quote step up one shade so the quote keeps its own
+ * hierarchy without competing with body text. */
+.de-prose.de-prose blockquote :is(strong, b) {
+  color: var(--de-ink-soft);
+  font-weight: 650;
+}
+
+.de-prose.de-prose blockquote li::marker {
+  color: var(--de-quote-ink);
 }
 
 .de-prose.de-prose blockquote > * {

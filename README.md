@@ -55,7 +55,7 @@ Docusaurus 主题在每篇文档标题旁提供“复制全文”。复制结果
 />
 ```
 
-`>` 只表示来源原话或必须保留原始措辞的引用，不承担公式、提示或卡片的视觉语义。
+`>` 只表示来源原话或必须保留原始措辞的引用，不承担公式、提示或卡片的视觉语义。引用块对齐飞书：左侧 3px 竖线、正文改用更浅的 `--de-quote-ink`（浅色主题 `#646a73`），不加底色；引用里的粗体提一档到 `--de-ink-soft`。引擎会清掉宿主和 Infima 给 `blockquote` 加的底色、圆角和阴影，宿主不要再写自己的引用样式。
 
 ### 图标列表（0.14.15）
 
@@ -244,7 +244,7 @@ const [items, setItems] = useState<TimelineItem[]>([
 ```json
 {
   "dependencies": {
-    "@ooakloo/docs-engine": "https://codeload.github.com/ooAKLoo/docs-engine/tar.gz/v0.14.18"
+    "@ooakloo/docs-engine": "https://codeload.github.com/ooAKLoo/docs-engine/tar.gz/v0.14.19"
   }
 }
 ```
