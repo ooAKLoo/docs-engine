@@ -223,6 +223,7 @@ test('sets quotes apart with a rule and lighter ink, not a host card', () => {
   assert.match(quote, /box-shadow:\s*none;/);
   assert.match(quote, /color:\s*var\(--de-quote-ink\);/);
   assert.match(tokens, /--de-quote-ink:\s*#646a73;/);
+  assert.match(styles, /\.de-prose\.de-prose blockquote :is\(p, li, ul, ol\)\s*\{[^}]*color:\s*inherit;/s);
 });
 
 test('styles callouts as Feishu highlight blocks and keeps status colours separate', () => {

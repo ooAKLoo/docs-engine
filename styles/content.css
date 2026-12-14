@@ -158,6 +158,12 @@
   font-weight: 650;
 }
 
+/* Hosts often colour `.markdown p` and `li` directly; quote text must follow the
+ * quote ink instead of falling back to body colour. */
+.de-prose.de-prose blockquote :is(p, li, ul, ol) {
+  color: inherit;
+}
+
 .de-prose.de-prose blockquote li::marker {
   color: var(--de-quote-ink);
 }
