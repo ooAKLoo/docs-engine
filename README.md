@@ -28,7 +28,9 @@ pnpm showcase
 
 ### 飞书高亮块色系
 
-`Callout` 支持飞书高亮块一致的 `red`、`orange`、`yellow`、`green`、`blue`、`purple`、`neutral` 七组浅色填充，并按本项目视觉规范统一取消描边。兼容别名 `brand`、`info`、`note` 分别映射为紫色、蓝色和中性灰，不影响已有调用。语义填充与 `Status`、`Priority` 共用一组不透明色：所有变体固定在同一明度（CIELAB L\* 91），因此没有哪一种看起来更重；每个色相保留可辨识的色度，不会像半透明叠加那样在接近白色的页面上褪成灰色。页面级摘要同样使用 `Callout`，引擎不再提供独立的摘要面板组件。
+`Callout` 对齐飞书高亮块：`red`、`orange`、`yellow`、`green`、`blue`、`purple`、`neutral` 七组浅色底，配同色相 1px 描边和 8px 圆角，颜色单独定义在 `--de-callout-*-background` / `--de-callout-*-border`，比 `Status`、`Priority` 的语义色更浅，摘要不会读成标签。兼容别名 `brand`、`info`、`note` 分别映射为紫色、蓝色和中性灰。可选 `emoji` 属性把图标放在左侧单独一列，正文折行时对齐文字而不是图标；页面级摘要推荐 `<Callout variant="blue" emoji="🎯">`，段首用粗体短语作行内标签（如 `**文档目的**　…`）。页面级摘要同样使用 `Callout`，引擎不再提供独立的摘要面板组件。
+
+标题文字以章节编号开头（`1. `、`2.3 `）时，Docusaurus 主题把编号单独包一层，用 `--de-heading-number-ink`（浅色主题为飞书蓝 `#3370ff`）着色；锚点、目录和复制出的文本不变。
 
 ### ChatGPT 风格代码块
 
@@ -109,6 +111,12 @@ themes: ['@ooakloo/docs-engine/adapters/docusaurus-theme'],
 ```
 
 迁移后应移除 `@docusaurus/theme-mermaid`、旧的 `themeConfig.mermaid` 和任何宿主自建 `mermaid.render()` 包装器，确保运行时只有 Docs Engine 一个渲染器。
+
+### 图片与画板下载
+
+悬停在 Docusaurus 正文图片或画板上，或用 Tab 聚焦工具条，即可下载。SVG 图片可下载原文件或 PNG，位图直接下载原图。画板按完整内容导出 SVG 或 PNG，保留当前配色和背景色。
+
+正文图片还可复制为 PNG。生成 PNG 时，取固有宽度与显示宽度 3 倍中的较大值，最高 4096 像素，等比缩放。浏览器不支持图片剪贴板时会显示提示。跨域限制导致转换失败时会尝试下载原图，必要时需在原图页面另存。
 
 ### 画板查看、编辑与持久化
 
@@ -236,7 +244,7 @@ const [items, setItems] = useState<TimelineItem[]>([
 ```json
 {
   "dependencies": {
-    "@ooakloo/docs-engine": "https://codeload.github.com/ooAKLoo/docs-engine/tar.gz/v0.14.17"
+    "@ooakloo/docs-engine": "https://codeload.github.com/ooAKLoo/docs-engine/tar.gz/v0.14.18"
   }
 }
 ```

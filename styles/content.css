@@ -682,50 +682,89 @@
 }
 
 :where(.de-prose) .de-callout {
+  --de-callout-background: var(--de-callout-neutral-background);
+  --de-callout-border: var(--de-callout-neutral-border);
   box-sizing: border-box;
-  margin: 8px 0;
-  padding: 14px 16px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--de-callout-neutral-background);
+  margin: 16px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--de-callout-border);
+  border-radius: 8px;
+  background: var(--de-callout-background);
   color: var(--de-ink);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
-:where(.de-prose) .de-callout > :first-child {
+:where(.de-prose) .de-callout[data-icon='true'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+}
+
+:where(.de-prose) .de-callout__icon {
+  /* One text line tall, so the emoji sits on the first line's centre. */
+  display: flex;
+  height: 1.7em;
+  align-items: center;
+  font-size: 1.15em;
+  line-height: 1;
+  user-select: none;
+}
+
+:where(.de-prose) .de-callout > :first-child,
+:where(.de-prose) .de-callout__body > :first-child {
   margin-top: 0;
 }
 
-:where(.de-prose) .de-callout > :last-child {
+:where(.de-prose) .de-callout > :last-child,
+:where(.de-prose) .de-callout__body > :last-child {
   margin-bottom: 0;
 }
 
+:where(.de-prose) .de-callout :is(p, ul, ol) {
+  margin-block: 0 8px;
+}
+
 :where(.de-prose) .de-callout[data-variant='red'] {
-  background: var(--de-callout-red-background);
+  --de-callout-background: var(--de-callout-red-background);
+  --de-callout-border: var(--de-callout-red-border);
 }
 
 :where(.de-prose) .de-callout[data-variant='orange'] {
-  background: var(--de-callout-orange-background);
+  --de-callout-background: var(--de-callout-orange-background);
+  --de-callout-border: var(--de-callout-orange-border);
 }
 
 :where(.de-prose) .de-callout[data-variant='yellow'] {
-  background: var(--de-callout-yellow-background);
+  --de-callout-background: var(--de-callout-yellow-background);
+  --de-callout-border: var(--de-callout-yellow-border);
 }
 
 :where(.de-prose) .de-callout[data-variant='green'] {
-  background: var(--de-callout-green-background);
+  --de-callout-background: var(--de-callout-green-background);
+  --de-callout-border: var(--de-callout-green-border);
 }
 
 :where(.de-prose) .de-callout:is([data-variant='blue'], [data-variant='info']) {
-  background: var(--de-callout-blue-background);
+  --de-callout-background: var(--de-callout-blue-background);
+  --de-callout-border: var(--de-callout-blue-border);
 }
 
 :where(.de-prose) .de-callout:is([data-variant='purple'], [data-variant='brand']) {
-  background: var(--de-callout-purple-background);
+  --de-callout-background: var(--de-callout-purple-background);
+  --de-callout-border: var(--de-callout-purple-border);
 }
 
 :where(.de-prose) .de-callout:is([data-variant='neutral'], [data-variant='note']) {
-  background: var(--de-callout-neutral-background);
+  --de-callout-background: var(--de-callout-neutral-background);
+  --de-callout-border: var(--de-callout-neutral-border);
+}
+
+/* Heading numbers written in the heading text ("1. ", "2.3 ") take the accent
+ * colour, as in Feishu's auto-numbered headings. */
+:where(.de-prose) .de-heading-number {
+  color: var(--de-heading-number-ink, #3370ff);
+  font-variant-numeric: tabular-nums;
 }
 
 :where(.de-prose) .de-badge {
@@ -3044,4 +3083,57 @@
   .de-document-copy {
     transition: none;
   }
+}
+
+/* Markdown images share the inline Board toolbar and download controls. */
+.de-document-image {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.de-document-image > img {
+  max-width: 100%;
+}
+
+/* Keep both 34px buttons reachable even on a narrow inline image. */
+.de-document-image > .de-diagram-inline-toolbar {
+  right: min(12px, 100% - 74px);
+}
+
+.de-document-image:is(:hover, :focus-within) > .de-diagram-inline-toolbar,
+.de-diagram-inline-toolbar:has(.de-image-download-options, .de-image-feedback:not(:empty)) {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.de-image-actions {
+  position: relative;
+  display: inline-flex;
+}
+
+.de-image-download-options,
+.de-image-feedback:not(:empty) {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  width: max-content;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 7px 22px rgba(31, 35, 41, 0.13);
+}
+
+.de-diagram-inline-toolbar .de-image-download-options button:not(.de-diagram-inline-entry) {
+  width: auto;
+  padding: 0 10px;
+}
+
+.de-image-feedback:not(:empty) {
+  max-width: min(240px, 75vw);
+  padding: 8px 10px;
+  color: #1f2329;
+  font: 500 13px/1.5 var(--de-font-sans);
 }

@@ -8,6 +8,8 @@ import MDXLi from '@theme/MDXComponents/Li';
 import MDXPre from '@theme/MDXComponents/Pre';
 import MDXUl from '@theme/MDXComponents/Ul';
 import Admonition from '@theme/Admonition';
+import { withHeadingNumber } from '../../components/HeadingNumber.js';
+import { withImageToolbar } from '../../components/DocumentImage.js';
 import { docusaurusMdxComponents } from '../../adapters/docusaurus.js';
 import Mermaid from '../Mermaid/index.js';
 function Code(props) {
@@ -26,13 +28,13 @@ export default {
     // second nested code surface whose Prism classes leak host styles inward.
     code: Code,
     a: MDXA,
-    img: MDXImg,
+    img: withImageToolbar(MDXImg),
     li: MDXLi,
     ul: MDXUl,
     h1: (props) => _jsx(MDXHeading, { as: "h1", ...props }),
-    h2: (props) => _jsx(MDXHeading, { as: "h2", ...props }),
-    h3: (props) => _jsx(MDXHeading, { as: "h3", ...props }),
-    h4: (props) => _jsx(MDXHeading, { as: "h4", ...props }),
+    h2: ({ children, ...props }) => (_jsx(MDXHeading, { as: "h2", ...props, children: withHeadingNumber(children) })),
+    h3: ({ children, ...props }) => (_jsx(MDXHeading, { as: "h3", ...props, children: withHeadingNumber(children) })),
+    h4: ({ children, ...props }) => (_jsx(MDXHeading, { as: "h4", ...props, children: withHeadingNumber(children) })),
     h5: (props) => _jsx(MDXHeading, { as: "h5", ...props }),
     h6: (props) => _jsx(MDXHeading, { as: "h6", ...props }),
     admonition: Admonition,

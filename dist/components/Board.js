@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { joinClassNames } from '../classnames.js';
 import { BoardCanvas as RawBoardCanvas, } from './BoardCanvas.js';
 import { applyBoardOperation, serializeBoardDocument } from './BoardModel.js';
+import { ImageActions } from './ImageActions.js';
 import { importMermaid } from './MermaidImporter.js';
 import { boardWheelZoomFactor, isContinuousBoardWheel, normalizeBoardWheelDelta, } from './BoardViewport.js';
 import { useBoardViewport } from './useBoardViewport.js';
@@ -830,7 +831,7 @@ export function Board({ className, children, document: controlledDocument, defau
                         }, children: [canEdit ? (_jsx(PenLine, { "aria-hidden": "true", size: 18, strokeWidth: 1.9 })) : (_jsx(Eye, { "aria-hidden": "true", size: 18, strokeWidth: 1.9 })), _jsx("span", { children: canEdit ? '编辑' : '查看' })] }), _jsx("span", { className: "de-diagram-inline-divider", "aria-hidden": "true" }), _jsx("button", { type: "button", "aria-label": `回到原位：${accessibleTitle}`, title: "\u6062\u590D\u521D\u59CB\u4F4D\u7F6E\u548C\u7F29\u653E", onClick: (event) => {
                             event.stopPropagation();
                             updateInlineViewport({ x: 0, y: 0, scale: 1 });
-                        }, children: _jsx(RotateCcw, { "aria-hidden": "true", size: 18, strokeWidth: 1.9 }) }), _jsx("button", { ref: fullscreenTriggerRef, type: "button", "aria-label": `全屏打开画板：${accessibleTitle}`, title: "\u5168\u5C4F\u6253\u5F00", onClick: (event) => {
+                        }, children: _jsx(RotateCcw, { "aria-hidden": "true", size: 18, strokeWidth: 1.9 }) }), boardDocument && (_jsx(ImageActions, { svg: true, title: accessibleTitle, getSource: () => inlineStageRef.current?.querySelector('.de-board__svg') ?? null })), _jsx("button", { ref: fullscreenTriggerRef, type: "button", "aria-label": `全屏打开画板：${accessibleTitle}`, title: "\u5168\u5C4F\u6253\u5F00", onClick: (event) => {
                             event.stopPropagation();
                             returnFocusRef.current = 'fullscreen';
                             openViewer(canEdit ? 'edit' : 'view');

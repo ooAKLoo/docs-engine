@@ -7,7 +7,9 @@ import MDXLi from '@theme/MDXComponents/Li';
 import MDXPre from '@theme/MDXComponents/Pre';
 import MDXUl from '@theme/MDXComponents/Ul';
 import Admonition from '@theme/Admonition';
-import type {ComponentProps} from 'react';
+import type {ComponentProps, ReactNode} from 'react';
+import {withHeadingNumber} from '../../components/HeadingNumber.js';
+import {withImageToolbar} from '../../components/DocumentImage.js';
 import {docusaurusMdxComponents} from '../../adapters/docusaurus.js';
 import Mermaid from '../Mermaid/index.js';
 
@@ -28,13 +30,19 @@ export default {
   // second nested code surface whose Prism classes leak host styles inward.
   code: Code,
   a: MDXA,
-  img: MDXImg,
+  img: withImageToolbar(MDXImg),
   li: MDXLi,
   ul: MDXUl,
   h1: (props: Record<string, unknown>) => <MDXHeading as="h1" {...props} />,
-  h2: (props: Record<string, unknown>) => <MDXHeading as="h2" {...props} />,
-  h3: (props: Record<string, unknown>) => <MDXHeading as="h3" {...props} />,
-  h4: (props: Record<string, unknown>) => <MDXHeading as="h4" {...props} />,
+  h2: ({children, ...props}: Record<string, unknown> & {children?: ReactNode}) => (
+    <MDXHeading as="h2" {...props}>{withHeadingNumber(children)}</MDXHeading>
+  ),
+  h3: ({children, ...props}: Record<string, unknown> & {children?: ReactNode}) => (
+    <MDXHeading as="h3" {...props}>{withHeadingNumber(children)}</MDXHeading>
+  ),
+  h4: ({children, ...props}: Record<string, unknown> & {children?: ReactNode}) => (
+    <MDXHeading as="h4" {...props}>{withHeadingNumber(children)}</MDXHeading>
+  ),
   h5: (props: Record<string, unknown>) => <MDXHeading as="h5" {...props} />,
   h6: (props: Record<string, unknown>) => <MDXHeading as="h6" {...props} />,
   admonition: Admonition,

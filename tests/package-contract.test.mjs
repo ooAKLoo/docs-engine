@@ -216,23 +216,22 @@ test('keeps table identifiers intact and lets dense tables scroll', () => {
   assert.match(showcase, /<code>change_language<\/code>/);
 });
 
-test('shares one semantic palette between callouts, statuses and priorities', () => {
+test('styles callouts as Feishu highlight blocks and keeps status colours separate', () => {
   for (const tone of ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'neutral']) {
     assert.match(model, new RegExp(`\\| '${tone}'`));
     assert.match(tokens, new RegExp(`--de-callout-${tone}-background`));
+    assert.match(tokens, new RegExp(`--de-callout-${tone}-border`));
   }
   for (const tone of ['neutral', 'done', 'progress', 'warning', 'danger']) {
     assert.match(tokens, new RegExp(`--de-status-${tone}-background`));
     assert.match(tokens, new RegExp(`--de-status-${tone}-ink`));
   }
-  assert.doesNotMatch(tokens, /--de-callout-[a-z]+-border/);
-  assert.match(styles, /\.de-callout\s*\{[^}]*border:\s*0;/s);
-  assert.match(tokens, /--de-callout-green-background:\s*var\(--de-status-done-background\)/);
-  assert.match(tokens, /--de-callout-blue-background:\s*var\(--de-status-progress-background\)/);
-  assert.match(tokens, /--de-callout-red-background:\s*var\(--de-status-danger-background\)/);
-  assert.match(tokens, /--de-callout-orange-background:\s*var\(--de-status-warning-background\)/);
-  assert.match(tokens, /--de-callout-neutral-background:\s*var\(--de-status-neutral-background\)/);
-  assert.match(tokens, /--de-status-neutral-background:\s*rgb\(241,\s*241,\s*241\)/);
+  // Feishu's blue highlight block, sampled from a real document.
+  assert.match(tokens, /--de-callout-blue-background:\s*#f0f4ff;/);
+  assert.match(tokens, /--de-callout-blue-border:\s*#82a7fc;/);
+  assert.doesNotMatch(tokens, /--de-callout-[a-z]+-background:\s*var\(--de-status-/);
+  assert.match(styles, /\.de-callout\s*\{[^}]*border:\s*1px solid var\(--de-callout-border\);/s);
+  assert.match(styles, /\.de-callout\[data-icon='true'\]\s*\{[^}]*grid-template-columns:/s);
   assert.match(styles, /\.de-callout:is\(\[data-variant='blue'\], \[data-variant='info'\]\)/);
   assert.match(styles, /\.de-callout:is\(\[data-variant='purple'\], \[data-variant='brand'\]\)/);
   assert.match(styles, /\.de-callout:is\(\[data-variant='neutral'\], \[data-variant='note'\]\)/);

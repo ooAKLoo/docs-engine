@@ -313,9 +313,13 @@ export function Gallery() {
 
         <section className="showcase-section" id="summary">
           <h2>三、摘要与关键判断</h2>
-          <Callout variant="neutral">
-            <strong>整体结论：</strong>
-            页面级摘要由 Callout 承载，不再有独立的摘要面板；正文与背景都由同一套语义色维护。
+          <Callout variant="blue" emoji="🎯">
+            <p>
+              <strong>文档目的</strong>　统一团队判断依据。页面级摘要由 Callout 承载，不再有独立的摘要面板。
+            </p>
+            <p>
+              <strong>当前只有一条主线。</strong>第二段验证多段间距，以及折行时正文对齐文字列而不是图标。
+            </p>
           </Callout>
           <Annotation>本期判断：Annotation 是加粗正文，不是标题，不生成目录锚点。</Annotation>
           <Annotation>
@@ -341,7 +345,7 @@ export function Gallery() {
         <section className="showcase-section" id="callout">
           <h2>四、Callout</h2>
           <p>
-            Callout 与状态、优先级共用同一套语义色：所有变体保持同一明度，因此没有哪一种看起来更重；每个色相保留足够色度，不会在接近白色的页面上褪成灰色。Callout 也承载页面级摘要，不显示描边。
+            Callout 对齐飞书高亮块：浅色底配同色相 1px 描边，比状态、优先级的语义色更浅。可选 emoji 放在左侧单独一列。
           </p>
           <Callout variant="green">已完成：用于已验证结论、达成结果和推荐方案。</Callout>
           <Callout variant="blue">进行中：用于背景信息、当前口径和推进说明。</Callout>

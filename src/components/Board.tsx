@@ -43,6 +43,7 @@ import type {
   BoardOperation,
 } from './BoardModel.js';
 import {applyBoardOperation, serializeBoardDocument} from './BoardModel.js';
+import {ImageActions} from './ImageActions.js';
 import {importMermaid} from './MermaidImporter.js';
 import {
   boardWheelZoomFactor,
@@ -1139,6 +1140,13 @@ export function Board({
           >
             <RotateCcw aria-hidden="true" size={18} strokeWidth={1.9} />
           </button>
+          {boardDocument && (
+            <ImageActions
+              svg
+              title={accessibleTitle}
+              getSource={() => inlineStageRef.current?.querySelector<SVGSVGElement>('.de-board__svg') ?? null}
+            />
+          )}
           <button
             ref={fullscreenTriggerRef}
             type="button"

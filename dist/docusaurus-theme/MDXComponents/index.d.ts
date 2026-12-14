@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import Mermaid from '../Mermaid/index.js';
 declare function Code(props: ComponentProps<'code'>): import("react/jsx-runtime").JSX.Element;
 /**
@@ -31,13 +31,19 @@ declare const _default: {
     Details: import("react").ComponentType<Record<string, unknown>>;
     code: typeof Code;
     a: import("react").ComponentType<Record<string, unknown>>;
-    img: import("react").ComponentType<Record<string, unknown>>;
+    img: (props: import("react").ImgHTMLAttributes<HTMLImageElement>) => import("react/jsx-runtime").JSX.Element;
     li: import("react").ComponentType<Record<string, unknown>>;
     ul: import("react").ComponentType<Record<string, unknown>>;
     h1: (props: Record<string, unknown>) => import("react/jsx-runtime").JSX.Element;
-    h2: (props: Record<string, unknown>) => import("react/jsx-runtime").JSX.Element;
-    h3: (props: Record<string, unknown>) => import("react/jsx-runtime").JSX.Element;
-    h4: (props: Record<string, unknown>) => import("react/jsx-runtime").JSX.Element;
+    h2: ({ children, ...props }: Record<string, unknown> & {
+        children?: ReactNode;
+    }) => import("react/jsx-runtime").JSX.Element;
+    h3: ({ children, ...props }: Record<string, unknown> & {
+        children?: ReactNode;
+    }) => import("react/jsx-runtime").JSX.Element;
+    h4: ({ children, ...props }: Record<string, unknown> & {
+        children?: ReactNode;
+    }) => import("react/jsx-runtime").JSX.Element;
     h5: (props: Record<string, unknown>) => import("react/jsx-runtime").JSX.Element;
     h6: (props: Record<string, unknown>) => import("react/jsx-runtime").JSX.Element;
     admonition: import("react").ComponentType<Record<string, unknown>>;
