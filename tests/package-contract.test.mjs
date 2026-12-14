@@ -216,6 +216,14 @@ test('keeps table identifiers intact and lets dense tables scroll', () => {
   assert.match(showcase, /<code>change_language<\/code>/);
 });
 
+test('owns the Docusaurus document column, title and text links', () => {
+  assert.match(tokens, /--de-document-max-width:\s*900px;/);
+  assert.match(tokens, /--de-link:\s*#3370ff;/);
+  assert.match(styles, /\.de-document-content\s*\{[^}]*max-width:\s*var\(--de-document-max-width\);/s);
+  assert.match(styles, /:where\(\.de-prose\) h1\s*\{/);
+  assert.match(styles, /:where\(\.de-prose\) :is\(p, li, td, th, figcaption\) a\s*\{[^}]*color:\s*var\(--de-link\);/s);
+});
+
 test('sets quotes apart with a rule and lighter ink, not a host card', () => {
   const quote = /\.de-prose\.de-prose blockquote\s*\{([^}]*)\}/s.exec(styles)?.[1] ?? '';
   assert.match(quote, /background:\s*none;/);

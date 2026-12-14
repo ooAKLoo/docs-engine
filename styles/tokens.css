@@ -10,6 +10,8 @@
   --de-board-inline-max-scale: 1;
   --de-board-inline-min-scale: 0.8;
   --de-board-inline-max-height: 70vh;
+  /* Reading column of a Docusaurus document page. */
+  --de-document-max-width: 900px;
 }
 
 :where(.de-root) {
@@ -26,6 +28,7 @@
   --de-brand-soft: #f3f6fb;
   --de-accent: #0f766e;
   --de-heading-number-ink: #3370ff;
+  --de-link: #3370ff;
   --de-annotation-line: #d6d6d6;
   --de-risk-background: #f2f2f2;
   --de-resource-link-icon: #98a2b3;
@@ -87,6 +90,7 @@
   --de-brand-soft: rgba(147, 197, 253, 0.12);
   --de-accent: #5eead4;
   --de-heading-number-ink: #7aa2ff;
+  --de-link: #7aa2ff;
   --de-annotation-line: #475569;
   --de-risk-background: #172033;
   --de-resource-link-icon: #7f8ba0;

@@ -30,6 +30,8 @@ pnpm showcase
 
 `Callout` 对齐飞书高亮块：`red`、`orange`、`yellow`、`green`、`blue`、`purple`、`neutral` 七组浅色底，配同色相 1px 描边和 8px 圆角，颜色单独定义在 `--de-callout-*-background` / `--de-callout-*-border`，比 `Status`、`Priority` 的语义色更浅，摘要不会读成标签。兼容别名 `brand`、`info`、`note` 分别映射为紫色、蓝色和中性灰。可选 `emoji` 属性把图标放在左侧单独一列，正文折行时对齐文字而不是图标；页面级摘要推荐 `<Callout variant="blue" emoji="🎯">`，段首用粗体短语作行内标签（如 `**文档目的**　…`）。页面级摘要同样使用 `Callout`，引擎不再提供独立的摘要面板组件。
 
+Docusaurus 主题负责整页正文版式，宿主样式表不再写正文规则：阅读栏宽 `--de-document-max-width`（默认 900px）、文档标题 `h1`、正文链接 `--de-link`（浅色主题飞书蓝 `#3370ff`，悬停才出现下划线，只作用于段落、列表、表格里的文字链接）、复制全文按钮（无边框灰字）以及 720px 以下的窄屏字号都在引擎里。段落与标题的上下间距目前仍沿用 Docusaurus Infima。
+
 标题文字以章节编号开头（`1. `、`2.3 `）时，Docusaurus 主题把编号单独包一层，用 `--de-heading-number-ink`（浅色主题为飞书蓝 `#3370ff`）着色；锚点、目录和复制出的文本不变。
 
 ### ChatGPT 风格代码块
@@ -244,7 +246,7 @@ const [items, setItems] = useState<TimelineItem[]>([
 ```json
 {
   "dependencies": {
-    "@ooakloo/docs-engine": "https://codeload.github.com/ooAKLoo/docs-engine/tar.gz/v0.14.20"
+    "@ooakloo/docs-engine": "https://codeload.github.com/ooAKLoo/docs-engine/tar.gz/v0.14.21"
   }
 }
 ```

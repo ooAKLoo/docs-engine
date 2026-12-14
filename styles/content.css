@@ -193,6 +193,31 @@
   transform: translateY(-50%);
 }
 
+:where(.de-prose) h1 {
+  margin: 0 0 0.75rem;
+  color: var(--de-ink);
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 780;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+/* Text links follow Feishu: accent blue, underline only on hover. Scoped to
+ * running text so card, diagram and button links keep their own treatment;
+ * Docusaurus renders text links with an empty class attribute. */
+:where(.de-prose) :is(p, li, td, th, figcaption) a {
+  color: var(--de-link);
+  font-weight: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+:where(.de-prose) :is(p, li, td, th, figcaption) a:hover {
+  color: var(--de-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
 :where(.de-prose) h2,
 :where(.de-prose) h3,
 :where(.de-prose) h4 {
@@ -3037,38 +3062,40 @@
 
 .de-document-content {
   position: relative;
+  /* One reading column for every Docusaurus host; the copy button aligns to it. */
+  max-width: var(--de-document-max-width);
+  margin-inline: auto;
+  padding: 2rem 0 3.25rem;
 }
 
 .de-document-copy {
   position: absolute;
   z-index: 2;
-  top: 0;
+  top: 2rem;
   right: 0;
   display: inline-flex;
-  min-height: 40px;
+  min-height: 34px;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 0 12px;
-  border: 1px solid var(--de-line-strong);
-  border-radius: 9px;
-  background: var(--de-surface);
-  color: var(--de-ink-soft);
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--de-muted);
   font: inherit;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 650;
   line-height: 1;
   cursor: pointer;
   transition:
     color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
+    background-color 180ms ease;
 }
 
 .de-document-copy:hover {
-  border-color: var(--de-brand);
-  background: var(--de-brand-soft);
-  color: var(--de-brand);
+  background: var(--de-surface-soft);
+  color: var(--de-ink);
 }
 
 .de-document-copy:focus-visible {
@@ -3077,27 +3104,33 @@
 }
 
 .de-document-copy[data-state='copied'] {
-  border-color: var(--de-brand);
   color: var(--de-brand);
 }
 
 .de-document-copy[data-state='error'] {
-  border-color: var(--de-status-danger-ink);
   color: var(--de-status-danger-ink);
 }
 
 .de-document-content > .theme-doc-markdown > :is(h1, header):first-child {
-  padding-inline-end: 7.5rem;
+  padding-inline-end: 6.5rem;
 }
 
-@media (max-width: 480px) {
-  .de-document-copy {
-    min-width: 40px;
-    padding-inline: 10px;
+@media (max-width: 720px) {
+  .de-document-content {
+    padding: 1.25rem 0 2.5rem;
   }
 
-  .de-document-content > .theme-doc-markdown > :is(h1, header):first-child {
-    padding-inline-end: 6.75rem;
+  .de-document-copy {
+    top: 1.25rem;
+    min-width: 34px;
+  }
+
+  :where(.de-prose) h1 {
+    font-size: 2rem;
+  }
+
+  :where(.de-prose) h2 {
+    font-size: 1.5rem;
   }
 }
 
